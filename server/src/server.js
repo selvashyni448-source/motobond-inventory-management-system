@@ -25,6 +25,9 @@ const origins = process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',').map((
 app.use(cors({ origin: origins }));
 app.use(express.json({ limit: '1mb' }));
 app.use(morgan('dev'));
+app.get('/', (req, res) => {
+  res.send('Motobond Industries - Backend API is running!');
+});
 
 const dbStates = ['disconnected', 'connected', 'connecting', 'disconnecting'];
 app.get('/api/health', (req, res) =>
